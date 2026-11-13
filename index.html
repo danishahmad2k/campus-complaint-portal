@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Complaint & Grievance Portal</title>
+    <style>
+        /* Unit 3: Universal Box-Sizing & Reset */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        /* Global Typography & Background */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #222222;
+            background-color: #eef3f8;
+            padding-bottom: 40px;
+        }
+        /* Unit 3: Sticky Navigation Header & z-index */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: #003366;
+            color: #ffffff;
+            border-bottom: 3px solid #ff9900;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo-box { display: flex; align-items: center; gap: 12px; }
+        .logo-text h1 { font-size: 22px; font-weight: bold; color: #ffffff; letter-spacing: 0.5px; }
+        .logo-text .tagline { font-size: 12px; color: #ffcc80; }
+        /* Navigation Links */
+        .nav-links { list-style: none; display: flex; gap: 15px; }
+        .nav-links li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+        .nav-links li a:hover,
+        .nav-links li a:focus { background-color: #ff9900; color: #002244; }
+        /* Main Container & Card Component */
+        .main-content { max-width: 900px; margin: 25px auto; padding: 0 15px; }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        /* Unit 3: Relative Container & Absolute Badge */
+        .intro-card { position: relative; border-left: 6px solid #003366; }
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 12px;
+            letter-spacing: 0.5px;
+        }
+        .badge-urgent { background-color: #e6f7ff; color: #0050b3; border: 1px solid #91d5ff; }
+        h2 { color: #003366; margin-bottom: 12px; }
+        .intro-card p { color: #444444; margin-bottom: 15px; }
+        .steps-list { margin-left: 20px; margin-top: 10px; }
+        .steps-list li { margin-bottom: 6px; color: #333333; }
+        /* Unit 2 Form Styling & Fieldsets */
+        .form-fieldset {
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            background-color: #fafbfc;
+        }
+        .form-fieldset legend { padding: 0 10px; color: #003366; font-size: 15px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #222222;
+        }
+        .required { color: #cc0000; }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="tel"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #b5b5b5;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+            background-color: #ffffff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #003366;
+            outline: none;
+            box-shadow: 0 0 4px rgba(0, 51, 102, 0.3);
+        }
+        .form-group input[type="file"] { font-size: 14px; padding: 4px 0; }
+        .radio-group { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 4px; }
+        .radio-label, .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .form-actions { display: flex; gap: 15px; margin-top: 10px; }
+        .btn {
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s ease;
+        }
+        .btn-primary { background-color: #003366; color: #ffffff; }
+        .btn-primary:hover { background-color: #002244; }
+        .btn-secondary { background-color: #e0e0e0; color: #333333; }
+        .btn-secondary:hover { background-color: #cccccc; }
+        /* Unit 1 & Unit 3 Table Styling */
+        .table-container { overflow-x: auto; margin-top: 15px; }
+        .status-table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+        .status-table th {
+            background-color: #f2f5f8;
+            color: #003366;
+            font-weight: bold;
+            padding: 12px 10px;
+            border-bottom: 2px solid #003366;
+        }
+        .status-table td { padding: 12px 10px; border-bottom: 1px solid #e1e4e8; }
+        .status-table tr:hover { background-color: #f8fafc; }
+        /* Status Tags & Pills */
+        .tag { padding: 3px 8px; font-size: 12px; font-weight: bold; border-radius: 3px; }
+        .tag-high { background-color: #ffeef0; color: #b71c1c; border: 1px solid #ffcdd2; }
+        .tag-med { background-color: #fff8e1; color: #e65100; border: 1px solid #ffe082; }
+        .tag-low { background-color: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+        .status-pill {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-in-progress { background-color: #e3f2fd; color: #0d47a1; }
+        .status-resolved { background-color: #e8f5e9; color: #1b5e20; }
+        .status-pending { background-color: #fff3e0; color: #e65100; }
+        /* Aside & Contacts */
+        .aside-card { background-color: #fffdf9; border-left: 6px solid #ff9900; }
+        .contact-list dt { margin-top: 12px; font-size: 14px; color: #003366; }
+        .contact-list dd { margin-left: 15px; font-size: 14px; color: #555555; margin-bottom: 4px; }
+        .contact-list a { color: #003366; text-decoration: underline; }
+        /* Footer Landmark */
+        .site-footer {
+            text-align: center;
+            color: #666666;
+            font-size: 13px;
+            margin-top: 30px;
+            padding: 20px;
+            border-top: 1px solid #dcdcdc;
+        }
+        .site-footer p { margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <!-- Header Landmark -->
+    <header class="site-header">
+        <div class="header-container">
+            <!-- Unit 1: SVG Vector Emblem -->
+            <div class="logo-box">
+                <svg width="45" height="45" viewBox="0 0 100 100" aria-label="Portal Emblem">
+                    <circle cx="50" cy="50" r="45" fill="#003366" />
+                    <rect x="25" y="35" width="50" height="35" rx="5" fill="#ffffff" />
+                    <circle cx="50" cy="52" r="8" fill="#ff9900" />
+                </svg>
+                <div class="logo-text">
+                    <h1>Campus Care</h1>
+                    <p class="tagline">Student Grievance &amp; Facility Portal</p>
+                </div>
+            </div>
+            <!-- Navigation Landmark -->
+            <nav class="main-nav" aria-label="Primary Navigation">
+                <ul class="nav-links">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#file-complaint">File Complaint</a></li>
+                    <li><a href="#track-status">Track Status</a></li>
+                    <li><a href="#support-contacts">Helplines</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- Main Landmark -->
+    <main class="main-content">
+        <!-- Section 1: Overview & Instructions -->
+        <section id="overview" class="card intro-card">
+            <span class="badge badge-urgent">Active Portal</span>
+            <h2>Welcome to Campus Grievance Portal</h2>
+            <p>
+                Submit and track issues related to <strong>Hostel Facilities</strong>, 
+                <strong>IT &amp; Wi-Fi Connectivity</strong>, <strong>Maintenance</strong>, 
+                and <strong>Academic Administration</strong>. All submissions are assigned a tracking ID 
+                under institutional Service Level Agreements (<abbr title="Service Level Agreement">SLA</abbr>).
+            </p>
+            <hr>
+            <h3>How It Works:</h3>
+            <ol class="steps-list">
+                <li>Fill out the standardized grievance form below with clear location details.</li>
+                <li>Receive a <strong>Complaint Ticket ID</strong> for real-time tracking.</li>
+                <li>Campus administration routes the ticket to the respective department supervisor.</li>
+                <li>Track live resolution status and verify completion.</li>
+            </ol>
+        </section>
+        <!-- Section 2: Complaint Submission Form -->
+        <section id="file-complaint" class="card form-card">
+            <h2>Lodge a Grievance</h2>
+            <p>Please provide complete and accurate details so maintenance teams can respond promptly.</p>
+            <form action="#" method="POST" class="complaint-form">
+                <!-- Fieldset 1: Student Information -->
+                <fieldset class="form-fieldset">
+                    <legend><strong>1. Student Information</strong></legend>
+                    <div class="form-group">
+                        <label for="student-name">Full Name: <span class="required">*</span></label>
+                        <input type="text" id="student-name" name="student_name" placeholder="e.g., Alex Johnson" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-no">Registration / Student ID: <span class="required">*</span></label>
+                        <input type="text" id="reg-no" name="reg_no" placeholder="e.g., 12104589" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-email">University Email: <span class="required">*</span></label>
+                        <input type="email" id="student-email" name="student_email" placeholder="name@university.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-phone">Contact Phone: <span class="required">*</span></label>
+                        <input type="tel" id="contact-phone" name="contact_phone" placeholder="e.g., +91 98765 43210" required>
+                    </div>
+                </fieldset>
+                <!-- Fieldset 2: Complaint Details -->
+                <fieldset class="form-fieldset">
+                    <legend><strong>2. Grievance Specifics</strong></legend>
+                    <div class="form-group">
+                        <label for="category">Issue Category: <span class="required">*</span></label>
+                        <select id="category" name="category" required>
+                            <option value="">-- Select Category --</option>
+                            <option value="it-wifi">IT Services &amp; Campus Wi-Fi</option>
+                            <option value="hostel-maintenance">Hostel Electricity &amp; Plumbing</option>
+                            <option value="mess-catering">Mess &amp; Food Quality</option>
+                            <option value="classroom-facility">Classroom Projector &amp; AC</option>
+                            <option value="transportation">Bus / Transportation</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Exact Campus Location: <span class="required">*</span></label>
+                        <input type="text" id="location" name="location" placeholder="e.g., Block 34, Room 302, 3rd Floor" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Priority Level: <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="priority" value="low" required> Low (Routine)
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="priority" value="medium"> Medium (Standard)
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="priority" value="high"> High (Critical / Urgent)
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Issue Summary: <span class="required">*</span></label>
+                        <input type="text" id="subject" name="subject" placeholder="e.g., Router not connecting in 3rd floor corridor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Detailed Description: <span class="required">*</span></label>
+                        <textarea id="description" name="description" rows="5" placeholder="Explain the exact issue, duration, and troubleshooting..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="proof-file">Upload Image Proof (Optional):</label>
+                        <input type="file" id="proof-file" name="proof_file" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="declaration" name="declaration" required>
+                            <span>I confirm that the information submitted above is authentic and accurate.</span>
+                        </label>
+                    </div>
+                </fieldset>
+                <!-- Form Action Buttons -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Submit Complaint</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Section 3: Live Complaint Status Table -->
+        <section id="track-status" class="card table-card">
+            <h2>Recent Grievance Status Board</h2>
+            <p>Live status of recent campus issues and resolution timelines.</p>
+            <div class="table-container">
+                <table class="status-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Category</th>
+                            <th>Location</th>
+                            <th>Date Logged</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#CMP-2026-104</td>
+                            <td>IT &amp; Wi-Fi</td>
+                            <td>Academic Block 3, Lab 4</td>
+                            <td>28 Oct 2026</td>
+                            <td><span class="tag tag-high">High</span></td>
+                            <td><span class="status-pill status-in-progress">In Progress</span></td>
+                        </tr>
+                        <tr>
+                            <td>#CMP-2026-103</td>
+                            <td>Hostel Maintenance</td>
+                            <td>Block B, Room 214</td>
+                            <td>27 Oct 2026</td>
+                            <td><span class="tag tag-med">Medium</span></td>
+                            <td><span class="status-pill status-resolved">Resolved</span></td>
+                        </tr>
+                        <tr>
+                            <td>#CMP-2026-102</td>
+                            <td>Classroom Facility</td>
+                            <td>Block 34, Audi 2</td>
+                            <td>27 Oct 2026</td>
+                            <td><span class="tag tag-low">Low</span></td>
+                            <td><span class="status-pill status-resolved">Resolved</span></td>
+                        </tr>
+                        <tr>
+                            <td>#CMP-2026-101</td>
+                            <td>Mess &amp; Catering</td>
+                            <td>Central Dining Hall</td>
+                            <td>26 Oct 2026</td>
+                            <td><span class="tag tag-med">Medium</span></td>
+                            <td><span class="status-pill status-pending">Pending Review</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Landmark: Aside -->
+        <aside id="support-contacts" class="card aside-card">
+            <h2>Emergency &amp; Support Directory</h2>
+            <p>For urgent emergencies requiring immediate physical intervention, call the helplines directly:</p>
+            <dl class="contact-list">
+                <dt><strong>Campus IT Helpdesk:</strong></dt>
+                <dd>Phone: 1800-102-4455 | Email: <a href="mailto:ithelp@university.edu">ithelp@university.edu</a></dd>
+                <dt><strong>Chief Warden / Hostel Office:</strong></dt>
+                <dd>Phone: +91 1824 501234 | Location: Admin Block Room 102</dd>
+                <dt><strong>Campus Security Control Room:</strong></dt>
+                <dd>Phone: +91 1824 509999 (24x7 Emergency Line)</dd>
+                <dt><strong>Medical Infirmary:</strong></dt>
+                <dd>Phone: +91 1824 508888 | Ambulance Dispatch Available</dd>
+            </dl>
+        </aside>
+
+    </main>
+
+    <!-- Footer Landmark -->
+    <footer class="site-footer">
+        <p>&copy; 2026 Campus Grievance &amp; Issue Management System. All rights reserved.</p>
+        <p>Built for CSE326 / INT326: Front-End Web Development.</p>
+    </footer>
+
+</body>
+</html>
